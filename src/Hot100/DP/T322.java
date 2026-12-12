@@ -22,4 +22,28 @@ public class T322 {
 
         return dp[amount] == Integer.MAX_VALUE ? -1 : dp[amount];
     }
+
+
+    /**
+     * 贪心
+     */
+    public static int coinChange1(int[] coins, int amount){
+        int count = 0;
+        Arrays.sort(coins);
+        int i = 0;
+        int j = coins.length -1;
+        while (i < j){
+            int temp = coins[j];
+            coins[j] = coins[i];
+            coins[i] = temp;
+            i ++;
+            j --;
+        }
+        for(int coin : coins){
+            int temp = amount / coin;
+            amount -= temp * coin;
+            count += temp;
+        }
+        return amount == 0 ? count : -1;
+    }
 }
